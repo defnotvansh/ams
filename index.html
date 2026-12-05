@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ambey Machinery Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- top bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-meta">
+        <span id="top-phone-text">Counter: +91 82879 15724</span>
+        <span class="top-dot">•</span>
+        <span data-i18n="top_gst">GST Billing Available</span>
+      </div>
+      <div class="lang-switch">
+        <button class="lang-btn active" id="btn-en" onclick="setLanguage('en')">English</button>
+        <button class="lang-btn" id="btn-hi" onclick="setLanguage('hi')">हिन्दी</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- header / nav -->
+  <header>
+    <div class="container nav-bar">
+      <a href="#top" class="brand" onclick="showView('view-order')">
+        <svg class="logo" viewBox="0 0 120 120" aria-label="AMS Logo">
+          <g fill="#C40D22">
+            <rect x="53" y="4" width="14" height="20" rx="2" />
+            <rect x="53" y="96" width="14" height="20" rx="2" />
+            <rect x="4" y="53" width="20" height="14" rx="2" />
+            <rect x="96" y="53" width="20" height="14" rx="2" />
+            <rect x="53" y="4" width="14" height="20" rx="2" transform="rotate(30 60 60)" />
+            <rect x="53" y="96" width="14" height="20" rx="2" transform="rotate(30 60 60)" />
+            <rect x="53" y="4" width="14" height="20" rx="2" transform="rotate(60 60 60)" />
+            <rect x="53" y="96" width="14" height="20" rx="2" transform="rotate(60 60 60)" />
+            <rect x="53" y="4" width="14" height="20" rx="2" transform="rotate(120 60 60)" />
+            <rect x="53" y="96" width="14" height="20" rx="2" transform="rotate(120 60 60)" />
+            <rect x="53" y="4" width="14" height="20" rx="2" transform="rotate(150 60 60)" />
+            <rect x="53" y="96" width="14" height="20" rx="2" transform="rotate(150 60 60)" />
+            <circle cx="60" cy="60" r="42" />
+          </g>
+          <circle cx="60" cy="60" r="30" fill="#FFFFFF" />
+          <text x="60" y="69" text-anchor="middle" fill="#C40D22" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="28" letter-spacing="0.5">AMS</text>
+        </svg>
+        <span>
+          <span class="brand-title" data-i18n="shop_name">Ambey Machinery Store</span>
+          <span class="brand-sub" data-i18n="shop_sub">Hardware, Bearings, Lift Parts &amp; Tools</span>
+        </span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#stock" onclick="showView('view-order')" data-i18n="nav_stock">What We Sale</a>
+        <a href="#location-pin" onclick="showView('view-order')" data-i18n="nav_visit">Shop Location</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-order" onclick="focusOrderBox()" data-i18n="nav_order_here">Order Here</button>
+        <button class="btn btn-light" onclick="goToReview()" data-i18n="nav_checkout">Review Order</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- screen 1: order page -->
+  <div id="view-order" class="step-view active">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <div class="tag-line" data-i18n="shop_stamp">DIRECT COUNTER • SPARES &amp; HARDWARE</div>
+          <h1 data-i18n="hero_title">Send your machinery or hardware order by photo, voice note, or text.</h1>
+          <p class="hero-desc" data-i18n="hero_desc">
+            Snap a photo of the part, record a quick voice note, or type what you need. Review message before adding, and confirm your order.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" onclick="pickPhoto()" data-i18n="btn_photo">Upload Part Photo</button>
+            <button type="button" class="btn btn-light" onclick="toggleRecording()" data-i18n="btn_voice">Record Voice Note</button>
+            <button type="button" class="btn btn-upi" onclick="openUpiModal()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M17 17h4v4h-4z"/><path d="M14 20h2"/></svg>
+              <span data-i18n="btn_upi_qr">Show UPI QR</span>
+            </button>
+            <a id="hero-call-link" href="tel:+918287915724" class="btn btn-light">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span data-i18n="btn_call">Call Shop</span>
+            </a>
+            <a href="https://maps.app.goo.gl/Y1QHJrMkTg3hJNNN6" target="_blank" rel="noopener noreferrer" class="btn btn-light" data-i18n="btn_map">Shop Location Pin</a>
+          </div>
+
+          <div class="quick-facts">
+            <div class="fact">
+              <strong data-i18n="fact1_t">Photo / Voice</strong>
+              <span data-i18n="fact1_s">Easy part matching</span>
+            </div>
+            <div class="fact">
+              <strong data-i18n="fact2_t">Pickup / Delivery</strong>
+              <span data-i18n="fact2_s">Choose on next step</span>
+            </div>
+            <div class="fact">
+              <strong data-i18n="fact3_t">Pay at Counter</strong>
+              <span data-i18n="fact3_s">Call back confirmation</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="order-box" id="order-box">
+          <div class="order-head">
+            <div>
+              <h2 data-i18n="desk_title">AMS Order Counter</h2>
+              <p data-i18n="desk_sub">Check every text, voice note, or photo before adding</p>
+            </div>
+            <button type="button" class="item-count" id="item-count-btn" onclick="goToReview()">0 Items</button>
+          </div>
+
+          <div class="msg-log" id="msg-log"></div>
+
+          <div class="rec-bar" id="rec-bar">
+            <span><span data-i18n="rec_listening">Recording voice note...</span> <strong id="rec-clock">0:00</strong></span>
+            <button type="button" class="sm-btn sm-btn-primary" onclick="toggleRecording()" data-i18n="rec_stop">Stop &amp; Check</button>
+          </div>
+
+          <div class="check-panel" id="check-panel">
+            <div class="check-title">
+              <span id="check-heading" data-i18n="verify_heading">Check before adding</span>
+              <button type="button" class="sm-btn" onclick="cancelCheck()" data-i18n="verify_cancel">Cancel</button>
+            </div>
+            <div id="check-body"></div>
+            <div class="check-btns">
+              <button type="button" class="sm-btn" id="check-edit-btn" onclick="editPendingItem()"></button>
+              <button type="button" class="sm-btn sm-btn-primary" id="check-confirm-btn" onclick="addPendingItem()"></button>
+            </div>
+          </div>
+
+          <div class="composer">
+            <input type="file" id="photo-picker" accept="image/*" capture="environment" hidden />
+            <button type="button" class="icon-btn" id="photo-btn" onclick="pickPhoto()" title="Upload Photo" aria-label="Upload Photo">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </button>
+            <button type="button" class="icon-btn" id="mic-btn" onclick="toggleRecording()" title="Record Voice Note" aria-label="Record Voice Note">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            </button>
+            <input
+              type="text"
+              id="msg-input"
+              class="msg-input-box"
+              onkeydown="if(event.key==='Enter') draftText()"
+            />
+            <button type="button" class="btn btn-primary send-btn" onclick="draftText()" data-i18n="btn_send">Send</button>
+          </div>
+
+          <div class="proceed-row">
+            <button type="button" class="btn btn-primary btn-block" onclick="goToReview()" data-i18n="proceed_btn">
+              Proceed to Review Order →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="order-steps">
+      <div class="container">
+        <div class="sec-head sec-head-flex">
+          <div>
+            <h2 data-i18n="how_h">How ordering works</h2>
+            <p data-i18n="how_p">Built for mechanics, lift technicians, contractors, and shop owners.</p>
+          </div>
+          <button type="button" class="btn btn-order" onclick="focusOrderBox()" data-i18n="nav_order_here">Order Here</button>
+        </div>
+        <div class="grid-3">
+          <div class="info-card step-card">
+            <span class="step-bg">01</span>
+            <span class="step-num" data-i18n="step1_n">Step 1</span>
+            <h3 data-i18n="step1_t">Send photo, voice, or text</h3>
+            <p data-i18n="step1_p">Upload a picture of your old part, record a voice note, or type your list. You will check each entry before adding it.</p>
+          </div>
+          <div class="info-card step-card">
+            <span class="step-bg">02</span>
+            <span class="step-num" data-i18n="step2_n">Step 2</span>
+            <h3 data-i18n="step2_t">Review &amp; choose pickup or delivery</h3>
+            <p data-i18n="step2_p">Review all your items, remove anything extra, and select Shop Pickup or Delivery.</p>
+          </div>
+          <div class="info-card step-card">
+            <span class="step-bg">03</span>
+            <span class="step-num" data-i18n="step3_n">Step 3</span>
+            <h3 data-i18n="step3_t">Pay at Counter &amp; get a call back</h3>
+            <p data-i18n="step3_p">Enter your name and phone number, click Pay at Counter, and our team will call you shortly.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="stock">
+      <div class="container">
+        <div class="sec-head">
+          <h2 data-i18n="stock_h">Material we keep in stock</h2>
+          <p data-i18n="stock_p">Send us the part photo, number, or size in the order counter above.</p>
+        </div>
+        <div class="stock-grid">
+          <div class="stock-item">
+            <span class="cat-no">01</span>
+            <h3 data-i18n="d1_t">Bearings, V-Belts &amp; Pulleys</h3>
+            <p data-i18n="d1_p">Ball bearings, pillow blocks, V-belts, cast iron pulleys, chains, oil seals.</p>
+          </div>
+          <div class="stock-item">
+            <span class="cat-no">02</span>
+            <h3 data-i18n="d2_t">Nuts, Bolts &amp; Fasteners</h3>
+            <p data-i18n="d2_p">HT &amp; SS hex bolts, allen screws, anchor fasteners, threaded rods, washers.</p>
+          </div>
+          <div class="stock-item">
+            <span class="cat-no">03</span>
+            <h3 data-i18n="d3_t">Lift &amp; Elevator Parts</h3>
+            <p data-i18n="d3_p">Wire ropes, guide shoes, limit switches, lift rollers, push buttons, door locks, pulleys.</p>
+          </div>
+          <div class="stock-item">
+            <span class="cat-no">04</span>
+            <h3 data-i18n="d4_t">Power Tools &amp; Blades</h3>
+            <p data-i18n="d4_p">Angle grinders, drill machines, cutting wheels, drill bits, welding rods.</p>
+          </div>
+          <div class="stock-item">
+            <span class="cat-no">05</span>
+            <h3 data-i18n="d5_t">Motors, Pumps &amp; Electricals</h3>
+            <p data-i18n="d5_p">Electric motors, starters, capacitors, cables, MCBs, contactors.</p>
+          </div>
+          <div class="stock-item">
+            <span class="cat-no">06</span>
+            <h3 data-i18n="d6_t">Oils, Sealants &amp; Hardware</h3>
+            <p data-i18n="d6_p">Machine oil, grease, silicone sealants, epoxy putty, hinges, locks, hand tools.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="location-pin">
+      <div class="container">
+        <div class="map-section-card">
+          <div class="loc-head loc-head-map">
+            <div class="loc-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <h2 class="loc-title" data-i18n="loc_title">Ambey Machinery Store - Location Pin</h2>
+              <p class="loc-hint" data-i18n="loc_hint">
+                Preview our shop area below or open Google Maps for full directions, reviews, and timings.
+              </p>
+            </div>
+          </div>
+
+          <div class="map-preview-wrap">
+            <iframe
+              id="shop-map-preview"
+              class="map-preview-frame"
+              title="Ambey Machinery Store Map Preview"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+            <div class="map-preview-bar">
+              <span id="map-label-text" class="map-label">Ambey Machinery Store</span>
+              <a href="https://maps.app.goo.gl/Y1QHJrMkTg3hJNNN6" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="map_open">
+                Open Google Map
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- screen 2: review order + pickup/delivery -->
+  <div id="view-review" class="step-view">
+    <main class="section">
+      <div class="container page-narrow">
+        <div class="panel-card">
+          <span class="step-num" data-i18n="rev_tag">Step 1: Review your order</span>
+          <h1 class="page-title" data-i18n="rev_title">Check your order items before confirming</h1>
+          <p class="page-desc" data-i18n="rev_desc">
+            Please confirm every text item, photo, and voice note below. Remove anything you don't need.
+          </p>
+
+          <div id="review-list" class="review-list"></div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="review-check" />
+            <span data-i18n="rev_checkbox">I have checked all my order items above and they are correct.</span>
+          </label>
+        </div>
+
+        <div class="panel-card panel-gap">
+          <span class="step-num" data-i18n="mode_tag">Step 2: Choose Pickup or Delivery</span>
+          <h2 class="page-subtitle" data-i18n="mode_title">How would you like to receive your order?</h2>
+
+          <div class="option-grid">
+            <label class="option-card selected" id="opt-pickup-card">
+              <input type="radio" name="fulfillmentMode" value="Pickup from Shop" checked onchange="toggleDeliveryFields()" />
+              <div>
+                <strong data-i18n="opt_pickup_t">Pickup from the Shop</strong>
+                <p data-i18n="opt_pickup_p">Collect directly from Ambey Machinery Store counter.</p>
+              </div>
+            </label>
+
+            <label class="option-card" id="opt-delivery-card">
+              <input type="radio" name="fulfillmentMode" value="Delivery" onchange="toggleDeliveryFields()" />
+              <div>
+                <strong data-i18n="opt_del_t">Delivery to Site / Home</strong>
+                <p data-i18n="opt_del_p">Local delivery to your address. Enter your address below.</p>
+              </div>
+            </label>
+          </div>
+
+          <div id="delivery-address-wrap" class="delivery-box">
+            <label for="delivery-address-input" class="addr-label" data-i18n="del_addr_lbl">
+              Delivery Address &amp; Landmark *
+            </label>
+            <textarea id="delivery-address-input" rows="3" class="field" placeholder="House/Plot No, Street, Area, Landmark..."></textarea>
+          </div>
+
+          <div class="page-actions">
+            <button type="button" class="btn btn-light" onclick="showView('view-order')" data-i18n="back_to_add">← Add More Items</button>
+            <button type="button" class="btn btn-primary" onclick="goToContact()" data-i18n="btn_to_payment">Continue →</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- screen 3: contact details -->
+  <div id="view-payment" class="step-view">
+    <main class="section">
+      <div class="container page-narrow">
+        <div class="panel-card">
+          <div class="mode-banner" id="gw-mode-banner"></div>
+
+          <h1 class="page-title-sm" data-i18n="gw_details_h">Enter your contact details</h1>
+
+          <div class="form-stack">
+            <div>
+              <label for="cust-name" data-i18n="lbl_name">Full Name *</label>
+              <input type="text" id="cust-name" class="field" required />
+            </div>
+            <div>
+              <label for="cust-phone" data-i18n="lbl_phone">Mobile Number (for confirmation call) *</label>
+              <input type="tel" id="cust-phone" class="field" required />
+            </div>
+            <div>
+              <label for="cust-note" data-i18n="lbl_note">Optional Note (GST No. / Pickup Time)</label>
+              <input type="text" id="cust-note" class="field" />
+            </div>
+          </div>
+
+          <hr class="sep" />
+
+          <div class="pay-note">
+            <strong class="pay-note-title" data-i18n="pay_counter_t">Pay at Counter</strong>
+            <p class="pay-note-text" data-i18n="pay_counter_p">
+              No online payment needed right now. Our counter team will call you shortly to confirm stock and rate.
+            </p>
+          </div>
+
+          <div class="page-actions page-actions-lg">
+            <button type="button" class="btn btn-light" onclick="showView('view-review')" data-i18n="back_to_rev">← Back to Review</button>
+            <button type="button" class="btn btn-primary" id="final-submit-btn" onclick="submitOrder()" data-i18n="btn_pay_counter">
+              Pay at Counter &amp; Confirm Order
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- screen 4: confirmation -->
+  <div id="view-confirmed" class="step-view">
+    <main class="section">
+      <div class="container page-narrow">
+        <div class="panel-card center">
+          <div class="confirm-tick">✓</div>
+          <h1 class="conf-title" data-i18n="conf_title">Order Confirmed!</h1>
+          <p class="conf-callback" data-i18n="conf_callback">
+            You will receive a call back shortly from our shop counter.
+          </p>
+
+          <div id="confirmed-summary" class="confirmed-summary"></div>
+
+          <div class="loc-card loc-card-conf">
+            <div class="loc-head">
+              <div class="loc-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <h3 data-i18n="loc_title">Ambey Machinery Store - Location Pin</h3>
+                <p class="loc-hint-sm" data-i18n="loc_hint_conf">
+                  Open our Google Maps listing below for directions and timings.
+                </p>
+              </div>
+            </div>
+            <a href="https://maps.app.goo.gl/Y1QHJrMkTg3hJNNN6" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="map_open">
+              Open Google Map
+            </a>
+          </div>
+
+          <div class="new-order-row">
+            <button type="button" class="btn btn-light" onclick="newOrder()" data-i18n="btn_new_order">Place Another Order</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- UPI popup -->
+  <div id="upi-modal" class="modal-backdrop" onclick="if(event.target===this) closeUpiModal()">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="upi-modal-title">
+      <div class="modal-head">
+        <h3 id="upi-modal-title" data-i18n="upi_modal_title">Pay Directly via UPI</h3>
+        <button type="button" class="sm-btn" onclick="closeUpiModal()" data-i18n="upi_modal_close">Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="upi-tabs-row">
+          <button type="button" class="sm-btn" onclick="selectUpiSlide(0)" id="upi-tab-0">UPI 1</button>
+          <button type="button" class="sm-btn" onclick="selectUpiSlide(1)" id="upi-tab-1">UPI 2</button>
+        </div>
+
+        <div class="upi-scroll-wrap">
+          <button type="button" class="upi-nav-btn" onclick="moveUpiSlide(-1)" aria-label="Previous UPI">‹</button>
+          <div class="upi-carousel" id="upi-carousel" onscroll="handleUpiScroll()">
+            <div class="upi-slide">
+              <div class="upi-slide-name" id="upi-name-0">UPI 1</div>
+              <img id="upi-img-0" src="upi-qr-1.png" alt="UPI QR 1" class="upi-modal-img" />
+            </div>
+            <div class="upi-slide">
+              <div class="upi-slide-name" id="upi-name-1">UPI 2</div>
+              <img id="upi-img-1" src="upi-qr-2.png" alt="UPI QR 2" class="upi-modal-img" />
+            </div>
+          </div>
+          <button type="button" class="upi-nav-btn" onclick="moveUpiSlide(1)" aria-label="Next UPI">›</button>
+        </div>
+
+        <p class="upi-swipe-hint" data-i18n="upi_swipe_hint">Swipe or use arrows to switch between UPI 1 &amp; UPI 2</p>
+
+        <div class="upi-manual-box">
+          <label for="manual-upi-input" data-i18n="upi_manual_lbl">UPI ID (type manually or copy)</label>
+          <div class="upi-manual-row">
+            <input type="text" id="manual-upi-input" class="field" placeholder="name@upi" oninput="onUpiTyped()" />
+            <button type="button" class="sm-btn" onclick="copyUpiId()" data-i18n="upi_copy_btn">Copy</button>
+          </div>
+          <button type="button" class="btn btn-primary upi-pay-btn" onclick="payWithUpiId()" data-i18n="upi_open_app">
+            Pay with UPI App
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-row">
+      <span data-i18n="footer_copy">© 2026 Ambey Machinery Store.</span>
+      <a href="https://maps.app.goo.gl/Y1QHJrMkTg3hJNNN6" target="_blank" rel="noopener noreferrer" class="footer-pin-link">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span data-i18n="footer_pin">Shop Location Pin</span>
+      </a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
